@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>198 Stickers Generator</title>
+<title>Batch 198 Stickers Generator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,12 +31,15 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body)}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font-body);transition:background .4s ease}
 .wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:16px}
 h1{font:700 clamp(26px,4vw,36px)/1.1 var(--font-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
-header p{margin:0;color:var(--muted);max-width:46ch}
+header p{margin:0;color:var(--muted);max-width:60ch;text-wrap:balance}
+.rec{margin:0 auto 22px;max-width:760px;text-align:center;font-size:14px;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:var(--fg);text-wrap:balance}
+.rec b{font-weight:800}
+.rec2{display:inline-block;margin-top:6px}
 .grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);grid-template-areas:"controls" "prompt"}
 @media (min-width:900px){
   .grid{grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-areas:"controls prompt";align-items:start}
@@ -107,9 +110,11 @@ a.orderbtn2:hover{filter:brightness(.96)}
 <body>
 <div class="wrap">
   <header>
-    <h1>198 Stickers Generator</h1>
+    <h1>🎓💖 Batch 198 Stickers Generator 🩺✨</h1>
     <p>Pick a design, type your text, choose colors, then copy the prompt for your image maker. Long text is sized to fit its ribbon, badge or cloud.</p>
   </header>
+
+  <p class="rec">💡 <b>The designs below are only recommendations, not obligatory.</b> You can still use any design you want (e.g., the official frame). ✨<br><span class="rec2">📝 <b>DON'T FORGET TO ADD YOUR OWN QUOTE!</b> Make it sound like you 😜 Out of ideas? Try: <i>"Future doctor, fueled by coffee and questionable life choices ☕😅"</i></span></p>
 
   <section class="orderbar" aria-label="Order your sticker">
     <div><b>Ready to order?</b><span>Design your sticker below, then fill in the order form.</span></div>
@@ -135,7 +140,7 @@ a.orderbtn2:hover{filter:brightness(.96)}
 
       <div class="sec" data-for="topper">
         <h2>Text</h2>
-        <div class="field"><label for="name">Name</label><input type="text" id="name" maxlength="28" autocomplete="off"><span class="hint">Type it exactly as it should appear, for example Dr. Sara.</span></div>
+        <div class="field"><label for="name">Name</label><input type="text" id="name" maxlength="28" autocomplete="off"><span class="hint">Type it exactly as it should appear, for example Sara.</span></div>
         <div class="field" style="margin-top:12px"><label for="title">Text below the portrait</label><input type="text" id="title" maxlength="24" autocomplete="off"><span class="hint">Shown on one line directly below the portrait.</span></div>
         <div class="field" style="margin-top:12px"><div class="qhead"><label for="quote">Quote under the name</label><button type="button" class="chip txt" id="useQuote" aria-pressed="true">Quote on</button></div><input type="text" id="quote" maxlength="70" autocomplete="off"><span class="hint" id="qcount"></span></div>
       </div>
@@ -336,7 +341,7 @@ const DEFAULTS = () => ({
   design:'sticker', who:'girl',
   palette:'pink', main:PALETTES.pink.main, deep:PALETTES.pink.deep, plate:PALETTES.pink.plate, accent:PALETTES.pink.accent,
   /* cake topper */
-  name:'Dr. NAME', pose:'original', topperEdit:null, trackColors:null, trackCoq:true, trackName:'', trackTitle:'', useQuote:true, title:'SEMI SENIOR 198', quote:'Future doctor, already shining',
+  name:'NAME', pose:'original', topperEdit:null, trackColors:null, trackCoq:true, trackName:'', trackTitle:'', useQuote:true, title:'SEMI SENIOR 198', quote:'Future doctor, already shining',
   outfit:{coat:true, steth:true, rosette:true, cap:false},
   els:['ecg','cross','notes','balloons','disco'],
   /* sticker */
@@ -365,6 +370,28 @@ function placement(){
   }
   return {L, R};
 }
+/* ---------- page colors follow the chosen palette ---------- */
+const lum = h => { const [r, g, b] = rgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+const isDark = () => {
+  const t = document.documentElement.dataset.theme;
+  return t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+};
+function applyTheme(){
+  const m = S.main, d = S.deep, st = document.documentElement.style, set = (k, v) => st.setProperty(k, v);
+  if (!isDark()){
+    let a = d; while (lum(a) > 0.33) a = mix(a, '#000000', 0.15);
+    set('--bg', mix(m, '#ffffff', 0.84)); set('--surface', mix(m, '#ffffff', 0.95)); set('--field', '#ffffff');
+    set('--tint', mix(m, '#ffffff', 0.78)); set('--line', mix(m, '#ffffff', 0.62));
+    set('--accent', a); set('--accent-fg', '#ffffff'); set('--muted', mix(a, '#777777', 0.45));
+  } else {
+    const k = '#0c0709';
+    set('--bg', mix(m, k, 0.9)); set('--surface', mix(m, k, 0.84)); set('--field', mix(m, k, 0.78));
+    set('--tint', mix(m, k, 0.7)); set('--line', mix(m, k, 0.58));
+    set('--accent', mix(m, '#ffffff', 0.3)); set('--accent-fg', mix(d, '#000000', 0.7)); set('--muted', mix(m, '#ffffff', 0.6));
+  }
+}
+if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
 /* ---------- render ---------- */
 let lastFit = null;
 function fullName(){ return S.name.trim(); }
@@ -411,6 +438,7 @@ function render(){
     $('#out').value = S.topperEdit == null ? gen : S.topperEdit;
   }
   syncControls(c);
+  applyTheme();
   const ta = $('#out'); ta.style.height = 'auto'; ta.style.height = Math.max(260, ta.scrollHeight + 4) + 'px';
 }
 
@@ -455,6 +483,24 @@ function syncColors(text, oldC, newC){
   pairs.forEach((pr, i) => { text = text.split(`\u0001${i}\u0001`).join(pr[1]); });
   return text;
 }
+/* shared wording: put the REAL photo into the design, fix light and quality only */
+function photoBlock(n, p, o){
+  const P = p.charAt(0).toUpperCase() + p.slice(1);
+  return [
+    `**PHOTO INTEGRATION – USE THE REAL PHOTO, NOT A REDRAW:**`,
+    `Use the attached photograph itself as the portrait. Cut the ${n} out cleanly from the original background and place that real photo into the design as a photographic cut-out. Do not repaint, redraw, cartoonize or regenerate ${o}: ${p} face, hair, skin, glasses and expression must come straight from the supplied photo, pixel for pixel.`,
+    `Allowed corrections, only to make the photo blend in naturally:`,
+    [
+      `- Fix the exposure and brightness, balance the white balance and remove any color cast.`,
+      `- Soften harsh, uneven or distracting shadows, and match the lighting direction and warmth to the glossy sticker artwork.`,
+      `- Gently improve contrast, sharpness and clarity, and reduce noise, grain and blur. If the photo is low resolution, enhance it gently while keeping the real detail.`,
+      `- Make the cut-out edge clean and natural, keeping fine hair strands with no jagged edges, white halo or leftover background, and add a very soft, subtle contact shadow where the photo overlaps the artwork.`
+    ].join('\n'),
+    `Not allowed: skin smoothing or airbrushing, slimming or reshaping the face or body, whitening teeth, changing ${p} smile, eyes, gaze, glasses, hair or age, adding makeup, or replacing the face with a similar-looking one.`,
+    `The final result must look like a real, natural photograph of ${o}, cleanly placed on the sticker, with realistic skin texture, correct proportions (never stretched or squashed) and no plastic, waxy, over-sharpened or distorted look. Keep ${p} head and hair fully inside the artwork and uncropped.`
+  ].join('\n\n');
+}
+
 function buildTopperPrompt(c, fit, pl){
   c = {...c, ...topperColors(c)};
   const name = fullName(), q = quoteText(), title = S.title.trim();
@@ -479,13 +525,13 @@ function buildTopperPrompt(c, fit, pl){
     `- ${P} child's age, youthful round face and childlike proportions. Do NOT make ${o} look older, adult or mature, and do not add makeup.`
   ].join('\n'));
   L.push(`**Do not make ${P.toLowerCase()} smile wider, change ${P.toLowerCase()} teeth, enlarge ${P.toLowerCase()} eyes, alter ${P.toLowerCase()} cheeks or change the direction of ${P.toLowerCase()} gaze. Do not substitute a similar-looking child.**`);
-  L.push(`**ALLOWED PHOTO CORRECTIONS (lighting and image quality only):**\nYou may fix the lighting and quality of the photograph so it blends cleanly into the sticker: balance the exposure and brightness, soften harsh or uneven shadows, correct the white balance and any color cast, improve contrast and sharpness, and reduce noise or blur. These corrections must NEVER change ${P.toLowerCase()} face shape, features, expression, smile, teeth, eyes, gaze, skin identity, glasses or hair. No skin smoothing, slimming, whitening or reshaping.`);
-  L.push(`The portrait must look like the actual ${k.n} in the supplied photograph, not an AI-generated interpretation of ${o}. Preserve the original face and expression even if other parts of the design need to be adjusted to accommodate the portrait.`);
+  L.push(photoBlock(k.n, P.toLowerCase(), o));
+  L.push(`The portrait must look like the actual ${k.n} in the supplied photograph, a real photo placed into the design, not an AI-generated interpretation of ${o}. Preserve the original face and expression even if other parts of the design need to be adjusted to accommodate the portrait.`);
 
   L.push(`**OVERALL DESIGN:**\nA vertical die-cut sticker with a thick continuous white outline surrounding the entire artwork, a subtle grey edge shadow and a clean white background. Cute, luxurious, glossy 3D Y2K${coquette} medical-graduation aesthetic. ${palText.charAt(0).toUpperCase() + palText.slice(1)}. Puffy glossy graphics, smooth outlines, reflective highlights and layered sticker elements.`);
 
   const wear = [];
-  if (S.outfit.coat){ wear.push(`A crisp white doctor's lab coat.`); wear.push(`A soft cream knitted sweater underneath.`); }
+  if (S.outfit.coat){ wear.push(`A crisp white doctor's lab coat worn over the clothes shown in the photo. The clothes under the coat (top, collar, neckline, colors and patterns) must stay exactly as in the photo, so do not replace them or add a sweater, shirt or any other layer.`); }
   if (S.outfit.steth) wear.push(`A glossy ${c.M} stethoscope around ${P.toLowerCase()} neck.`);
   if (S.outfit.rosette){
     wear.push(`A beautiful ${c.M}-and-white scalloped award rosette pinned to the chest.`);
@@ -583,6 +629,7 @@ function buildStickerDetailed(c, f){
   const q = f.qLines.join(' ');
   L.push('Create an almost exact replica of the attached reference image as a vertical die-cut graduation sticker design, with a clean pure white background, a thick continuous white die-cut outline surrounding the entire artwork, and a very subtle soft grey edge shadow. Keep its layout, lettering style and decorations, and use the exact text and colors given below.');
   L.push(`**STYLE:** Cute, glossy 3D Y2K / retro-bubbly medical graduation aesthetic. Chunky puffy bubble lettering, shiny highlights, ${c.D} extruded shadows, smooth rounded edges, layered scalloped borders and vibrant pastel colors. High-quality professional sticker illustration, with a realistic photographic portrait in the center.`);
+  L.push(photoBlock(g.n, g.p, g.o));
 
   if (f.batchLines.length){
     const bl = f.batchLines.length === 2 ? `the exact text "${U(f.batchLines[0])}" above "${U(f.batchLines[1])}", arranged on two lines` : `the exact text "${U(f.batchLines[0])}" on one line`;
@@ -723,9 +770,8 @@ function syncControls(c){
   $('#sUseQuote').setAttribute('aria-pressed', String(S.sUseQuote));
   $('#sUseQuote').textContent = S.sUseQuote ? 'Quote on' : 'Quote off';
   $('#sQuote').disabled = !S.sUseQuote;
-  $('#out').readOnly = S.design === 'sticker';
   $('#restore').hidden = !(S.design === 'topper' && S.topperEdit != null);
-  $('#pnote').textContent = (S.design === 'sticker') ? 'Attach two images when you paste it: the example sticker design you want to copy, and the photo of the person. If any letters come out wrong, generate again and keep the "Exact text" list.' : 'Attach two images when you paste it: the example topper design you want to copy, and the photo of the person. You can edit the prompt above before copying. If any letters come out wrong, generate again and keep the "Exact text" list.';
+  $('#pnote').textContent = (S.design === 'sticker') ? 'Attach two images when you paste it: the example sticker design you want to copy, and the photo of the person. You can edit the prompt above before copying (changing a setting on the left rebuilds it). If any letters come out wrong, generate again and keep the "Exact text" list.' : 'Attach two images when you paste it: the example topper design you want to copy, and the photo of the person. You can edit the prompt above before copying. If any letters come out wrong, generate again and keep the "Exact text" list.';
   $('#sqcount').textContent = S.sUseQuote ? `${S.sQuote.length}/60 characters. It sits on a small label under the ribbon and splits over two lines if needed.` : 'The sticker will end at the ribbon.';
   const full = S.els.length >= MAX_EL;
   document.querySelectorAll('#chips .chip').forEach(b => {
